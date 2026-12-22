@@ -6,6 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o AutoTapV2.zip
+      - name: Fix XML Namespace
+        run: |
+          sed -i 's|xmlns:android="[^"]*"|xmlns:android="http://android.com"|g' app/src/main/AndroidManifest.xml app/src/main/res/xml/service.xml
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
