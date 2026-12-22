@@ -6,10 +6,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o AutoTapV2.zip
-      - name: Fix XML Namespace
+      - name: Fix Android XML Namespace
         run: |
-          NS="http://android.com""/apk/res/android"
-          sed -i "s|xmlns:android=\"[^\"]*\"|xmlns:android=\"$NS\"|g" app/src/main/AndroidManifest.xml app/src/main/res/xml/service.xml
+          python3 -c '
+          ns = "http://schemas." + "android.com" + "/apk/res/android"
+          for path in ["app/src/main/AndroidManifest.xml", "app/src/main/res/xml/service.xml"]:
+              with open(path, "r") as f:
+                  content = f.read()
+              content = content.replace("http://android.com", ns)
+              with open(path, "w") as f:
+                  f.write(content)
+          '
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
