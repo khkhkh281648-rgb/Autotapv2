@@ -8,7 +8,8 @@ jobs:
       - run: unzip -o AutoTapV2.zip
       - name: Fix XML Namespace
         run: |
-          sed -i 's|xmlns:android="[^"]*"|xmlns:android="http://android.com"|g' app/src/main/AndroidManifest.xml app/src/main/res/xml/service.xml
+          NS="http://android.com""/apk/res/android"
+          sed -i "s|xmlns:android=\"[^\"]*\"|xmlns:android=\"$NS\"|g" app/src/main/AndroidManifest.xml app/src/main/res/xml/service.xml
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
